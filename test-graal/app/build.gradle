@@ -1,6 +1,6 @@
 plugins {
     id 'application'
-    id 'org.graalvm.buildtools.native' version '0.10.1'
+    id 'org.graalvm.buildtools.native' version '1.1.20'
 }
 
 repositories {
@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
 }
 
 application {
@@ -20,14 +20,17 @@ tasks.named('test') {
 }
 
 graalvmNative {
+    metadataRepository {
+        enabled = false
+    }
     binaries {
         all {
             resources.autodetect()
         }
         main {
-            javaLauncher = javaToolchains.launcherFor {
+            javaLauncher.set(javaToolchains.launcherFor {
                 languageVersion = JavaLanguageVersion.of(00)
-            }
+            })
         }
     }
 }
