@@ -12,7 +12,7 @@ RUN apk add --no-cache \
 
 RUN pip install --no-cache-dir requests
 
-ARG BASHBREW_VERSION=0.1.13
+ARG BASHBREW_VERSION=0.1.14
 RUN curl -fsSL -o /usr/local/bin/bashbrew "https://github.com/docker-library/bashbrew/releases/download/v${BASHBREW_VERSION}/bashbrew-amd64" && \
     chmod +x /usr/local/bin/bashbrew && \
     bashbrew --version
